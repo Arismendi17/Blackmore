@@ -1,6 +1,7 @@
 from colorama import Fore, Style
 import pyfiglet
 import argparse
+from scan.Scan import printout_formatted, start_scan
 
 PROGRAM = "Blackmore"
 VER_NUMBER = 0.1
@@ -12,7 +13,7 @@ parser = argparse.ArgumentParser(
         description=DESCRIPTION,
         epilog=REPO_URL)
 
-subparsers = parser.add_subparsers(help="Posible operations")
+subparsers = parser.add_subparsers(help="Scan for possible IoT devices")
 
 scan_parser = subparsers.add_parser("scan")
 
@@ -27,9 +28,18 @@ def main():
     # --------------------------
     # 'scan' subparser arguments
     # --------------------------
-    scan_parser.add_argument("target(s)")
+    scan_parser.add_argument("targets", type=str,
+                             help="ip address or ip range to look for devices")
+    scan_parser.add_argument('-p', "--print", action="store_true",
+                             help="print scanner results in terminal")
 
     args = parser.parse_args()
+
+    if args.targets:
+        result = start_scan(args.targets)
+        if args.print:
+            printout_formatted(result)
+
     return 0
 
 

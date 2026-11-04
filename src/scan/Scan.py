@@ -2,14 +2,11 @@ from colorama import Fore, Style
 import nmap
 
 
-targets = "127.0.0.1"
-
-
 # basic scan looking for up hosts
-def scan_hosts(hosts):
+def scan_hosts(target):
     scanner = nmap.PortScanner()
     scanner.scan(
-        hosts=targets,
+        hosts=target,
         arguments="-sn"
     )
     return scanner
@@ -85,4 +82,3 @@ def printout_formatted(results):
                 f"{item['state']:<8} "
                 f"{service}"
             )
-
