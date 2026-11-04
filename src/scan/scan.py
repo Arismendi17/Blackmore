@@ -2,7 +2,7 @@ from colorama import Fore, Style
 import nmap
 
 
-targets = "192.168.0.1/24"
+targets = "127.0.0.1"
 
 
 # basic scan looking for up hosts
@@ -15,6 +15,7 @@ def scan_hosts(hosts):
     return scanner
 
 
+# geminiteado
 def scan_ports(scanner):
     results = {}
     # scan found hosts for selected ports
@@ -47,7 +48,17 @@ def scan_ports(scanner):
     return results
 
 
-def output_formatted(results):
+def start_scan(target):
+    print(Fore.BLUE + "Looking for hosts...")
+    found_hosts = scan_hosts(target)
+    print("Hosts found, getting info...")
+    scan_results = scan_ports(found_hosts)
+    print(Fore.GREEN + "Done!\n" + Style.RESET_ALL)
+    return scan_results
+
+
+# geminiteado
+def printout_formatted(results):
     for ip, host in results.items():
         print(f"\n{ip} ({host['hostname']}) — {host['state']}")
 
@@ -75,10 +86,3 @@ def output_formatted(results):
                 f"{service}"
             )
 
-
-print(Fore.GREEN + "Looking for hosts...\n" + Style.RESET_ALL)
-found_hosts = scan_hosts(targets)
-
-print(Fore.BLUE + "Hosts found, getting info...\n" + Style.RESET_ALL)
-scan_results = scan_ports(found_hosts)
-output_formatted(scan_results)

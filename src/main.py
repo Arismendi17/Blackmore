@@ -12,12 +12,22 @@ parser = argparse.ArgumentParser(
         description=DESCRIPTION,
         epilog=REPO_URL)
 
+subparsers = parser.add_subparsers(help="Posible operations")
+
+scan_parser = subparsers.add_parser("scan")
+
 
 def main():
+    # ---------------------
+    # Main parser arguments
+    # ---------------------
     parser.add_argument("-V", "--version", action=VersionAction, nargs=0,
                         help="display Blackmore version info")
-    parser.add_argument("mode", choices=["scan", "graph"],
-                        help="the operation mode for %(prog)s")
+
+    # --------------------------
+    # 'scan' subparser arguments
+    # --------------------------
+    scan_parser.add_argument("target(s)")
 
     args = parser.parse_args()
     return 0
