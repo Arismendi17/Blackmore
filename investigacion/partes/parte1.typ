@@ -1,4 +1,5 @@
 #import "formaYEstilo.typ": *
+#import "constantes.typ" : *
 
 = PARTE I
 = DESCRIPCIÓN GENERAL DEL PROBLEMA
@@ -59,7 +60,7 @@ Los beneficios de una herramienta de este tipo se extiende a dos contextos princ
 // beneficios de un grafo
 De la mano con un valor operativo, la representación del mapeo de los dispositivos IoT mediante un grafo brinda a los administradores de la red un medio para visualizar las relaciones entre los dispositivos presentes en la misma, así como para presentar los resultados arrojados a aquellos usuarios de menor conocimiento técnico. Un listado indica qué dispositivos existen y cuáles son vulnerables, pero la opción de contar con un grafo interactivo permite observar qué equipos comparten un segmento de red, cuáles dependen de un mismo nodo central y cuales serían las posibles rutas que un actor malicioso puede tomar desde un dispositivo periférico hacia el resto de la red. Dicha información es especialmente relevante en el IoT, donde los dispositivos se comunican unos con otros e inclusive con servicios en la nube, y donde la posición del equipo afectado en la red influye en la criticidad de sus vulnerabilidades.
 
-== 1.2 Interrograntes // supuestamente en proyecto tecnologico no van
+== 1.2 Interrogantes // supuestamente en proyecto tecnologico no van
 
 En concordancia con la problemática expuesta, surgen las siguientes interrogantes:
 
@@ -78,25 +79,14 @@ Asimismo, esta interrogante puede descomponerse en las siguientes preguntas
 - ¿Cómo sería el desempeño de la herramienta CLI en la ejecución de sus funcionalidades correspondientes?
 
 == 1.3 Objetivo General
-
-Desarrollar una herramienta CLI para el análisis y mapeo de vulnerabilidades de los dispositivos IoT conectados a una red local.
+#objetivoGeneral
 
 == 1.4 Objetivos Específicos
-
-// falta un objetivo de implementacion, pero puedo desplazar los protocolos y caracteristicas a otro objetivo
-- Identificar los diferentes protocolos de red y características que definen la comunicación de dispositivos IoT conectados a una red local.
-
-// analisis
-- Determinar los requerimientos y limitantes de la herramienta CLI para el análisis y mapeo de vulnerabilidades de los dispositivos IoT conectados a una red local.
-
-// disenño
-- Definir la arquitectura y las tecnologías a utilizar para el desarrollo de la herramienta CLI
-
-// desarrollo
-- Construir un prototipo funcional de la herramienta propuesta
-
-// evaluacion
-- Evaluar el desempeño de la herramienta CLI y su funcionalidad correspondiente en entornos controlados.
+- #objetivo1
+- #objetivo2
+- #objetivo3
+- #objetivo4
+- #objetivo5
 
 == 1.5 Valor Académico de la Investigación
 

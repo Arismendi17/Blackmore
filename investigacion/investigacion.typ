@@ -1,9 +1,10 @@
 #import "partes/formaYEstilo.typ": *
 
 // pagina y globales
+#let indent = 2em
 #set page("us-letter", margin: (x: 2.5cm, y:2.5cm), )
 #set text(font: "Liberation Serif", size:12pt)
-#set par(justify: true, leading: 1.15em, first-line-indent: (amount: 2em, all: true))
+#set par(justify: true, leading: 1.15em, first-line-indent: (amount: indent, all: true))
 // #set heading(numbering: "1.1.1")
 
 // titulos
@@ -20,9 +21,11 @@
 }
 #show heading.where(level: 1): set align(center)
 
+#show list: it => block(inset: (left: indent), it)
+#set list(marker: ([•], [◦], [▪]))
 
 // INICIO DEL TRABAJO ------------------------------
- 
+
 #include("partes/inicio.typ")
 #pagebreak()
 
