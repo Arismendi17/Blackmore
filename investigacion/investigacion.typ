@@ -21,6 +21,14 @@
 }
 #show heading.where(level: 1): set align(center)
 
+// tablas
+#set table(inset: 10pt, align: (horizon + left))
+#show figure.where(kind: table): set figure(supplement: "Cuadro")
+#show figure.caption: it => context [
+  #strong[#it.supplement #it.counter.display(it.numbering)#it.separator] #it.body
+]
+
+// otros ajustes
 #show list: it => block(inset: (left: indent), it)
 #set list(marker: ([•], [◦], [▪]))
 
